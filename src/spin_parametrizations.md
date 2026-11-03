@@ -78,8 +78,8 @@ We thus find for the magnetic and density components
 
 In the $pp$ channel, we have $[\chi_0]^{pp}_{\sigma_4 \sigma_3 \sigma_2 \sigma_1} \sim \delta_{\sigma_4, \sigma_1} \delta_{\sigma_2, \sigma_3}$, again due to the fact that $G_{\sigma_2 \sigma_1} \sim \delta_{\sigma_2, \sigma_1}$. Hence, the contraction over spin arguments simplifies to
 \begin{align}
-    [A \circ \chi_0^{ph} \circ B]_{\sigma_1 \sigma_2 \sigma_3 \sigma_4} &= \sum_{\substack{\sigma_5, \sigma_6 \\ \sigma_7, \sigma_8}} A_{\sigma_1 \sigma_5 \sigma_3 \sigma_6} \bullet [\chi_0]^{ph}_{\sigma_6 \sigma_8 \sigma_5 \sigma_7} \bullet B_{\sigma_7 \sigma_2 \sigma_8 \sigma_4} \\
-    &= \sum_{\sigma_5, \sigma_6} A_{\sigma_1 \sigma_5 \sigma_3 \sigma_6} \bullet \chi_0^{ph} \bullet B_{\sigma_6 \sigma_2 \sigma_5 \sigma_4}\, .
+    [A \circ \chi_0^{pp} \circ B]_{\sigma_1 \sigma_2 \sigma_3 \sigma_4} &= \sum_{\substack{\sigma_5, \sigma_6 \\ \sigma_7, \sigma_8}} A_{\sigma_1 \sigma_5 \sigma_3 \sigma_6} \bullet [\chi_0]^{pp}_{\sigma_6 \sigma_8 \sigma_5 \sigma_7} \bullet B_{\sigma_7 \sigma_2 \sigma_8 \sigma_4} \\
+    &= \sum_{\sigma_5, \sigma_6} A_{\sigma_1 \sigma_5 \sigma_3 \sigma_6} \bullet \chi_0^{pp} \bullet B_{\sigma_6 \sigma_2 \sigma_5 \sigma_4}\, .
 \end{align}
 For the $\uparrow \uparrow$ component, which is the same as the triplet component, this equation is already diagonal,
 \begin{align}

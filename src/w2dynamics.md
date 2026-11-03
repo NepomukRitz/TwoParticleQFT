@@ -33,7 +33,7 @@ individual components they include, with a normalization of $\frac 1\beta$ for f
 $\beta=\frac{1}{k_B T}$ is the inverse temperature. 
 
 ::::{note} The labeling of legs is slightly different from the other chapters
-Elsewhere, the labeling is clockwise starting from the upper left leg, while in w2dynamics' convention, 
+Elsewhere, the legs of vertex functions are labeled clockwise starting from the bottom left leg, while in w2dynamics' convention, 
 the legs are labeled in a counter-clockwise way starting from the upper left leg.
 :::{image} diagrams/w2dynamics/F.png
 :::
