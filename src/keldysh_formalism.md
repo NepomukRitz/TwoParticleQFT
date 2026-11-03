@@ -30,7 +30,7 @@ where repeated indices imply summation/integration. Here, $G_0$ is the bare prop
 The two-point and four-point correlation functions are defined as in the Matsubara formalism, with an additional contour-ordering operator $\mathcal{T}_\mathcal{C}$ and one factor of $i$,
 \begin{align}
     G_{21} &= -i \langle \mathcal{T}_\mathcal{C} c_2 \overline{c}_1 \rangle \, , \\
-    G^{(4)}_{4231} &= i \langle \mathcal{T}_\mathcal{C} c_4 c_2 \overline{c}_3 \overline{c}_1 \rangle \, .
+    G^{(4)}_{4321} &= i \langle \mathcal{T}_\mathcal{C} c_4 c_2 \overline{c}_3 \overline{c}_1 \rangle \, .
 \end{align}
 
 :::{dropdown} Note on signs and prefactors
@@ -66,7 +66,7 @@ For higher-point correlation functions, the situation is not so clear and indeed
 
 As a consequence, the tree expansion of the four-point correlation function reads
 \begin{align}
-    iG^{(4)}_{4231} = G_{41} G_{23} + \zeta G_{43} G_{21} + i G^{(4)}_{c,4321}\, ,
+    iG^{(4)}_{4321} = G_{41} G_{23} + \zeta G_{43} G_{21} + i G^{(4)}_{c,4321}\, ,
 \end{align}
 with the connected part given by
 \begin{align}
@@ -90,6 +90,7 @@ The sign of the connected part is best motivated by the first-order contribution
 
 Since a general $n$-point function is given via an expectation value of a product of $n$  fields, which can each be placed on either of the two branches of the Keldysh contour, it will have $2^n$ Keldysh components in total.
 
+(keldysh-propagator)=
 ### Propagator
 
 Starting, with the two-point Green's function, we can arrange its four Keldysh components in a $2\times 2$ matrix,
@@ -144,7 +145,7 @@ The Keldysh-rotated Green's function then takes the form
         G^R & G^K
     \end{pmatrix} \, ,
 \end{align}
-where the component $G^{11}$ vanishes by construction. $G^R(t_2, t_1) = -i \langle [c(t_2), \overline{c}(t_1)]_\zeta \rangle \theta(t_2 - t_1)$ is the physically relevant *retarded Green's function*, $G^A(t_2, t_1) = [G^R(t_1, t_2)]^*$ is the *advanced* component, and $G^K(t_2, t_1) = G^>(t_2, t_1) + G^<(t_2, t_1) = -[G^K(t_1, t_2)]^*$ is the *Keldysh* component.
+where the component $G^{11}$ vanishes by construction. $G^R(t_2, t_1) = -i \langle [c(t_2), \overline{c}(t_1)]_\zeta \rangle \theta(t_2 - t_1)$ is the physically relevant *retarded Green's function*, $G^A(t_2, t_1) = [G^R(t_1, t_2)]^*$ is the *advanced* component, and $G^K(t_2, t_1) = G^>(t_2, t_1) + G^<(t_2, t_1) = -[G^K(t_1, t_2)]^*$ is the *Keldysh* component. With the Fourier transform of the section on [frequency parametrizations](frequency_parametrizations.md), $G^R(\nu)$ is therefore analytic in the upper half of the complex $\nu$ plane, while $G^A(\nu) = [G^R(\nu)]^*$ (for real $\nu$) is analytic in the lower half.
 
 ### Bubble
 
@@ -181,7 +182,7 @@ Formally organizing the $16$ Keldysh components in a $4\times 4$ matrix, we find
 
 ### Self-energy
 
-The Keldysh rotation can be applied to the self-energy, $\Sigma^{k_1 k_2} = D^{k_1 c_1} \Sigma^{c_1 c_2} (D^{-1})^{c_2 k_1}$, leading to the following Keldysh structure,
+The Keldysh rotation can be applied to the self-energy, $\Sigma^{k_1 k_2} = D^{k_1 c_1} \Sigma^{c_1 c_2} (D^{-1})^{c_2 k_2}$, leading to the following Keldysh structure,
 \begin{align}
     (\Sigma^{k_1 k_2}) =
     \begin{pmatrix}

@@ -57,9 +57,9 @@ With the Fourier transform (see also the chapter on [frequency parametrizations]
 \begin{align}
     c_{j\sigma}(\tau) = \frac{1}{\beta}\sum_{i\nu_n} \sum_{\bf k} c_{{\bf k}\sigma}(i\nu_n) e^{i\mathbf{k} \cdot \mathbf{r}_j} e^{-i\nu_n \tau}\, ,
 \end{align}
-the non-interacting parts of the action then reads
+and the same expansion, with the same signs, for $\overline{c}_{j\sigma}(\tau)$, the non-interacting part of the action then reads
 \begin{align}
-    S_0 &= \frac{1}{\beta}\sum_{i\nu_n, \mathbf{k}, \sigma} \overline{c}_{\mathbf{k}\sigma}(-i\nu_n) (-i\nu_n + \varepsilon_\mathbf{k}) c_{\mathbf{k}\sigma}(i\nu_n)\, .
+    S_0 &= \frac{1}{\beta}\sum_{i\nu_n, \mathbf{k}, \sigma} \overline{c}_{-\mathbf{k}\sigma}(-i\nu_n) (-i\nu_n + \varepsilon_\mathbf{k}) c_{\mathbf{k}\sigma}(i\nu_n)\, .
 \end{align}
 The interacting part is usually rewritten by using that $\zeta^2=1$ and suppressing the infinesimal shifts of the imaginary times,
 \begin{align}

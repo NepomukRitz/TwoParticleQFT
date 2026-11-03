@@ -250,7 +250,7 @@ With this convention one finds for a general four-point object $A$ parametrized 
 The vertex thus enters with *both* of its fermionic arguments set to the loop variable, and with transfer variable $\omega = \nu - \nu'$; the momenta follow the same structure, with $\mathbf{q} = \mathbf{k} - \mathbf{k}'$. This is the same result as the frequency parametrization of the loop in the section on the [$GW$ approximation](gw_approximation.md#frequency-parametrization); we repeat the derivation here with the index convention for $\Sigma$ made explicit.
 
 :::{dropdown} Explicit calculation
-That the arguments of $\Sigma$ sit on its second index follows from the [Dyson equation](keldysh_formalism.md#dyson-equation), which in multi-index notation reads $G_{21} = G_{0,21} + G_{0,2\tilde{1}} \Sigma_{\tilde{1}\tilde{2}} G_{\tilde{2}1}$. The two propagators fix $\nu_{\tilde{1}} = -\nu_2$ and $\nu_{\tilde{2}} = -\nu_1 = \nu_2$, so that $G(\nu_2) = G_0(\nu_2) + G_0(\nu_2) \Sigma(\nu_2) G(\nu_2)$ requires $\Sigma_{\tilde{1}\tilde{2}} = \Sigma(\nu_{\tilde{2}}) \delta(\nu_{\tilde{1}} + \nu_{\tilde{2}})$.
+That the arguments of $\Sigma$ sit on its second index follows from the [Dyson equation](keldysh_formalism.md#dyson-equation), which in multi-index notation reads $G_{21} = G_{0,21} + G_{0,2\tilde{1}} \Sigma_{\tilde{1}\tilde{2}} G_{\tilde{2}1}$. Since $G$ and $\Sigma$ are transformed with opposite exponentials (see the [box on correlation and vertex functions](frequency_parametrizations.md#correlation-vs-vertex-sign)), each contracted multi-index carries the same frequency on the propagator leg and on the self-energy leg. The two propagators fix $\nu_{\tilde{1}} = -\nu_2$ and $\nu_{\tilde{2}} = -\nu_1 = \nu_2$, so that $G(\nu_2) = G_0(\nu_2) + G_0(\nu_2) \Sigma(\nu_2) G(\nu_2)$ requires $\Sigma_{\tilde{1}\tilde{2}} = \Sigma(\nu_{\tilde{2}}) \delta(\nu_{\tilde{1}} + \nu_{\tilde{2}})$.
 
 Using $G_{\tilde{2}\tilde{1}} = G(\nu_{\tilde{2}}) \delta(\nu_{\tilde{2}} + \nu_{\tilde{1}})$ together with $A_{1 2 \tilde{1} \tilde{2}} = A^{ph}(-\nu_{\tilde{1}}, \nu_{\tilde{2}}, \nu_{\tilde{1}} + \nu_2)\, \delta(\nu_1 + \nu_2 + \nu_{\tilde{1}} + \nu_{\tilde{2}})$, we have
 \begin{align}
@@ -295,16 +295,20 @@ This section is written directly in the Keldysh formalism, unlike most of these 
 
 ### Transform conventions
 
-We use the Fourier transform of the section on [frequency parametrizations](frequency_parametrizations.md), i.e. $e^{-i\nu t}$ from time to frequency and the opposite sign for the momenta,
+We use the Fourier transform of correlation functions from the section on [frequency parametrizations](frequency_parametrizations.md), applied to functions of a single time and position difference, i.e. $e^{i\nu t}$ from time to frequency and the opposite sign for the momenta,
 \begin{align}
-    \mathcal{F}\{f\}(\nu, \mathbf{k}) &\equiv \int dt \sum_{\mathbf{x}} e^{-i \nu t}\, e^{i \mathbf{k}\cdot\mathbf{x}}\, f(t, \mathbf{x}) \, , \\
-    \mathcal{F}^{-1}\{f\}(t, \mathbf{x}) &\equiv \int \frac{d\nu}{2\pi} \int_{\mathrm{BZ}} \frac{d^d k}{(2\pi)^d}\, e^{i \nu t}\, e^{-i \mathbf{k}\cdot\mathbf{x}}\, f(\nu, \mathbf{k}) \, ,
+    \mathcal{F}\{f\}(\nu, \mathbf{k}) &\equiv \int dt \sum_{\mathbf{x}} e^{i \nu t}\, e^{-i \mathbf{k}\cdot\mathbf{x}}\, f(t, \mathbf{x}) \, , \\
+    \mathcal{F}^{-1}\{f\}(t, \mathbf{x}) &\equiv \int \frac{d\nu}{2\pi} \int_{\mathrm{BZ}} \frac{d^d k}{(2\pi)^d}\, e^{-i \nu t}\, e^{i \mathbf{k}\cdot\mathbf{x}}\, f(\nu, \mathbf{k}) \, ,
 \end{align}
-and we write $f(t, \mathbf{x})$ for $\mathcal{F}^{-1}\{f\}(t, \mathbf{x})$ throughout. The two relations that do all the work below are
+and we write $f(t, \mathbf{x})$ for $\mathcal{F}^{-1}\{f\}(t, \mathbf{x})$ throughout. For the propagator, $(t, \mathbf{x})$ is the time and position of its first (annihilation) leg relative to its second (creation) leg, so that $G_0^R(t, \mathbf{x})$ vanishes for $t < 0$, as in the section on the [Keldysh formalism](keldysh_formalism.md#keldysh-propagator). The same transform relates the self-energy, whose arguments sit on its second index, to its time-domain counterpart, with $(t, \mathbf{x})$ the time and position of its first leg relative to its second. The two relations that do all the work below are
 \begin{align}
-    \int d\nu\, e^{-i\nu(t_1 + t_2)} &= 2\pi\, \delta(t_1 + t_2) \, , &
-    \int_{\mathrm{BZ}} d^d k\, e^{i \mathbf{k}\cdot(\mathbf{x}_1 + \mathbf{x}_2)} &= (2\pi)^d\, \delta_{\mathbf{x}_1, -\mathbf{x}_2} \, .
+    \int d\nu\, e^{i\nu(t_1 + t_2)} &= 2\pi\, \delta(t_1 + t_2) \, , &
+    \int_{\mathrm{BZ}} d^d k\, e^{-i \mathbf{k}\cdot(\mathbf{x}_1 + \mathbf{x}_2)} &= (2\pi)^d\, \delta_{\mathbf{x}_1, -\mathbf{x}_2} \, .
 \end{align}
+
+:::{warning}
+The boxed results below do not depend on the sign of the exponential in $\mathcal{F}$, as long as one and the same transform is used for all objects: flipping it maps $(t, \mathbf{x}) \rightarrow (-t, -\mathbf{x})$ in every time-domain function and leaves the boxes invariant. What does depend on it is the identification of the time-domain functions. With the opposite sign, $\mathcal{F}^{-1}\{G_0\}(t, \mathbf{x})$ is the physical propagator at $(-t, -\mathbf{x})$, and inserting the physical $G_0^R(t) \propto \theta(t)$ into the boxes returns $\Sigma(-\nu, -\mathbf{k})$ instead of $\Sigma(\nu, \mathbf{k})$.
+:::
 
 :::{note}
 The $2\pi$ produced by the frequency delta function cancels the $2\pi$ of the loop measure $\int_\nu = \int \frac{d\nu}{2\pi i}$, leaving only the $1/i$ of the Keldysh loop, and the $(2\pi)^d$ of the momentum delta function cancels $\int_{\mathbf{k}} = \int_{\mathrm{BZ}} \frac{d^d k}{(2\pi)^d}$ completely. This is why no factors of $2\pi$ survive in any of the results below.
@@ -322,12 +326,12 @@ where, as before, $[\chi_0^{0,ph}](\omega,\mathbf{q})$ denotes the bubble alread
 Starting from the integrated bubble and inserting $G_0(\nu, \mathbf{k}) = \mathcal{F}\{G_0\}(\nu, \mathbf{k})$ for both propagators,
 \begin{align}
     [\chi_0^{0,ph}]^{k_4 k_3 k_2 k_1}(\omega, \mathbf{q}) &= \zeta \int_{\nu, \mathbf{k}} G_0^{k_2 k_1}(\nu, \mathbf{k})\, G_0^{k_4 k_3}(\nu + \omega, \mathbf{k} + \mathbf{q}) \\
-    &= \frac{\zeta}{2\pi i} \frac{1}{(2\pi)^d} \int d\nu \int_{\mathrm{BZ}} d^d k \int dt_1 dt_2 \sum_{\mathbf{x}_1, \mathbf{x}_2} e^{-i\nu(t_1 + t_2)}\, e^{i\mathbf{k}\cdot(\mathbf{x}_1 + \mathbf{x}_2)} \\
-    &\phantom{=} \times e^{-i\omega t_2}\, e^{i \mathbf{q}\cdot\mathbf{x}_2}\, G_0^{k_2 k_1}(t_1, \mathbf{x}_1)\, G_0^{k_4 k_3}(t_2, \mathbf{x}_2) \, .
+    &= \frac{\zeta}{2\pi i} \frac{1}{(2\pi)^d} \int d\nu \int_{\mathrm{BZ}} d^d k \int dt_1 dt_2 \sum_{\mathbf{x}_1, \mathbf{x}_2} e^{i\nu(t_1 + t_2)}\, e^{-i\mathbf{k}\cdot(\mathbf{x}_1 + \mathbf{x}_2)} \\
+    &\phantom{=} \times e^{i\omega t_2}\, e^{-i \mathbf{q}\cdot\mathbf{x}_2}\, G_0^{k_2 k_1}(t_1, \mathbf{x}_1)\, G_0^{k_4 k_3}(t_2, \mathbf{x}_2) \, .
 \end{align}
 The $\nu$ and $\mathbf{k}$ integrations produce $2\pi\delta(t_1 + t_2)$ and $(2\pi)^d \delta_{\mathbf{x}_1, -\mathbf{x}_2}$, which cancel the loop measure down to $\zeta/i$ and set $t_1 = -t_2$, $\mathbf{x}_1 = -\mathbf{x}_2$. Renaming $t_2 \rightarrow t$ and $\mathbf{x}_2 \rightarrow \mathbf{x}$,
 \begin{align}
-    [\chi_0^{0,ph}]^{k_4 k_3 k_2 k_1}(\omega, \mathbf{q}) &= \frac{\zeta}{i} \int dt \sum_{\mathbf{x}} e^{-i\omega t}\, e^{i\mathbf{q}\cdot\mathbf{x}}\, G_0^{k_2 k_1}(-t, -\mathbf{x})\, G_0^{k_4 k_3}(t, \mathbf{x}) \, ,
+    [\chi_0^{0,ph}]^{k_4 k_3 k_2 k_1}(\omega, \mathbf{q}) &= \frac{\zeta}{i} \int dt \sum_{\mathbf{x}} e^{i\omega t}\, e^{-i\mathbf{q}\cdot\mathbf{x}}\, G_0^{k_2 k_1}(-t, -\mathbf{x})\, G_0^{k_4 k_3}(t, \mathbf{x}) \, ,
 \end{align}
 and the remaining integral is $\mathcal{F}$ evaluated at the transfer variables. $\checkmark$
 :::
@@ -343,12 +347,12 @@ The closing loop works the same way. Since it pairs $\Phi^{ph}_{(2)}(\nu - \nu',
 Inserting $\mathcal{F}$ for both factors,
 \begin{align}
     \Sigma^{(2), k_1 k_2}(\nu, \mathbf{k}) &= \int_{\nu', \mathbf{k}'} [\Phi^{ph}_{(2)}]^{k_1 k_2 k_3 k_4}(\nu - \nu', \mathbf{k} - \mathbf{k}')\, G_0^{k_4 k_3}(\nu', \mathbf{k}') \\
-    &= \frac{1}{2\pi i} \frac{1}{(2\pi)^d} \int d\nu' \int_{\mathrm{BZ}} d^d k' \int dt_1 dt_2 \sum_{\mathbf{x}_1, \mathbf{x}_2} e^{-i\nu t_1}\, e^{i \mathbf{k}\cdot\mathbf{x}_1}\, e^{i\nu'(t_1 - t_2)}\, e^{-i\mathbf{k}'\cdot(\mathbf{x}_1 - \mathbf{x}_2)} \\
+    &= \frac{1}{2\pi i} \frac{1}{(2\pi)^d} \int d\nu' \int_{\mathrm{BZ}} d^d k' \int dt_1 dt_2 \sum_{\mathbf{x}_1, \mathbf{x}_2} e^{i\nu t_1}\, e^{-i \mathbf{k}\cdot\mathbf{x}_1}\, e^{-i\nu'(t_1 - t_2)}\, e^{i\mathbf{k}'\cdot(\mathbf{x}_1 - \mathbf{x}_2)} \\
     &\phantom{=} \times [\Phi^{ph}_{(2)}]^{k_1 k_2 k_3 k_4}(t_1, \mathbf{x}_1)\, G_0^{k_4 k_3}(t_2, \mathbf{x}_2) \, .
 \end{align}
 Now the $\nu'$ and $\mathbf{k}'$ integrations give $2\pi\delta(t_1 - t_2)$ and $(2\pi)^d\delta_{\mathbf{x}_1, \mathbf{x}_2}$, so that $t_1 = t_2 \equiv t$ and $\mathbf{x}_1 = \mathbf{x}_2 \equiv \mathbf{x}$, leaving $1/i$ and
 \begin{align}
-    \Sigma^{(2), k_1 k_2}(\nu, \mathbf{k}) &= \frac{1}{i} \int dt \sum_{\mathbf{x}} e^{-i \nu t}\, e^{i \mathbf{k}\cdot\mathbf{x}}\, [\Phi^{ph}_{(2)}]^{k_1 k_2 k_3 k_4}(t, \mathbf{x})\, G_0^{k_4 k_3}(t, \mathbf{x}) \, . \ \checkmark
+    \Sigma^{(2), k_1 k_2}(\nu, \mathbf{k}) &= \frac{1}{i} \int dt \sum_{\mathbf{x}} e^{i \nu t}\, e^{-i \mathbf{k}\cdot\mathbf{x}}\, [\Phi^{ph}_{(2)}]^{k_1 k_2 k_3 k_4}(t, \mathbf{x})\, G_0^{k_4 k_3}(t, \mathbf{x}) \, . \ \checkmark
 \end{align}
 :::
 
@@ -371,7 +375,7 @@ Beware that the two propagators inherited from the bubble carry *opposite* time 
 :::
 
 :::{note}
-This form makes the structure of the second-order self-energy particularly transparent: it is the familiar product of three propagators in the time domain, antisymmetrized by the two Hugenholtz vertices. For the Hubbard interaction, where $\Sigma^{(2)}$ reduces to a single spin component as shown above, it is the real-frequency Keldysh counterpart of the textbook expression $\Sigma^{(2)}(\tau) = U^2 G(\tau)^2 G(-\tau)$.
+This form makes the structure of the second-order self-energy particularly transparent: it is the familiar product of three propagators in the time domain, antisymmetrized by the two Hugenholtz vertices. For the Hubbard interaction, where $\Sigma^{(2)}$ reduces to a single spin component as shown above, it is the real-frequency Keldysh counterpart of the textbook expression $\Sigma^{(2)}(\tau) = -U^2 G(\tau)^2 G(-\tau)$.
 :::
 
 :::{danger} To do

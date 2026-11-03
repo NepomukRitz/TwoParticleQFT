@@ -57,7 +57,12 @@ translate to the others**, not to re-derive physics in yet another private notat
 ### House conventions to preserve
 
 - **Vienna convention** is the default (arabic multi-indices `1,2` / `1,2,3,4`; the same-sign
-  Fourier transform, so `ν₁+ν₂+ν₃+ν₄ = 0` for the vertex). Contrast Munich where relevant.
+  Fourier transform on all legs of an object, `e^{+iντ}` for correlation functions and
+  `e^{−iντ}` for vertex functions, so `ν₁+ν₂+ν₃+ν₄ = 0` for the vertex and
+  `G₀(ν) = 1/(iν − ε)`). Contrast Munich where relevant. The box "Correlation functions and
+  vertex functions carry opposite exponentials" in
+  [`src/frequency_parametrizations.md`](src/frequency_parametrizations.md) states the rule and
+  its consequence for contractions.
 - **Multi-index parity:** odd indices label creation operators (`c̄`), even indices label
   annihilation operators (`c`). The index order in correlation functions (`G`, `G⁽⁴⁾`) is
   reversed relative to vertex functions (`Σ`, `F`).
