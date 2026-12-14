@@ -61,4 +61,6 @@ The tables on this page provide an overview of the main symbols and notations us
 | Object | Symbol used here | Other commonly used symbols |
 |:-------|------------------|----------------------|
 | contour indices | $c_i \in \{-, +\}$ | $j_i$ |
-| Keldysh indices | $k_i \in \{1,2\}$ | $\alpha_i$, $\kappa_i$ |
+| fermionic Keldysh indices | $k_i \in \{1, 2\}$ | $\alpha_i$ |
+| bosonic (projected) Keldysh indices | $\kappa_i \in \{1, 2\}$ | $a_i, b_i \in \{q, \mathrm{cl}\}$ |
+| bare three-point Keldysh vertex | $\gamma_0^\kappa$ | $\gamma^{q/\mathrm{cl}}$, $\tau^{1,0}/\sqrt{2}$ |

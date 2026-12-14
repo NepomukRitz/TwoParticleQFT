@@ -70,6 +70,10 @@ In summary, the equations to solve for the $U$-reducible contributions of the ve
 \end{align}
 As in parquet theory, these equations can be solved self-consistently by iteration, starting from an initial guess. Again, this procedure requires knowledge of the $U$-irreducible vertex $\Lambda^{U}$ to compute $T^r$ from $F$, which is generally unknown. In practice, one therefore often resorts to approximations for $\Lambda^{U}$, such as the *SBE approximation*, discussed [below](single-boson-exchange#sbe-approximation).
 
+:::{note} Reduction in the Keldysh formalism
+In the real-frequency Keldysh formalism, projecting each bosonic leg pair onto the orthonormal bare three-point Keldysh vertices $\gamma_0^\kappa$ ($\kappa \in \{1, 2\}$) reduces the SBE objects significantly without changing the structure of the equations above; see [bosonic Keldysh indices and reduced two-particle structure](keldysh_formalism.md#bosonic-keldysh-indices-and-reduced-two-particle-structure). In every channel $r \in \{\overline{ph}, pp, ph\}$, the screened interaction $W^r$ and polarization $P^r$ collapse from $16$ components to $2\times 2$ matrices in bosonic Keldysh indices $\kappa_1, \kappa_2 \in \{1, 2\}$ (with the same causal layout as $\Sigma$ and $G$, and no extra factors of $2$), while the Hedin vertices $\gamma^r$ and $\overline{\gamma}^r$ reduce to $8$-component three-point objects carrying one bosonic index $\kappa \in \{1, 2\}$ and two fermionic Keldysh indices, with the unit vertex $\mathbf{1}^r$ projecting onto $\gamma_0^\kappa$. Causality ($\gamma^{r,\, 1;\, 22} = \overline{\gamma}^{r,\, 1;\, 22} = 0$) and [generic Keldysh symmetries](keldysh_formalism.md#keldysh-conjugation-and-generic-symmetries) further reduce each $W^r$ and $P^r$ to $2$ independent components and each independent Hedin vertex to $5$.
+:::
+
 ## Schwinger-Dyson equation in SBE form
 
 Finally, the self-energy should again be included through the Schwinger-Dyson equation (SDE) as discussed in the chapter on [parquet theory](parquet_theory.md#schwinger-dyson-equation). In terms of SBE objects, it takes a simple form, since one can derive that
@@ -110,7 +114,7 @@ The SDE can therefore be written as
 - Add diagrammatic representations of the SBE equations. 
 - Elaborate on the relation to the parquet equations. In particular, introduce multi-boson exchange diagrams.
 - Formulate the SBE equations in terms of decaying objects (i.e. subtracting the bare interaction from the screened interaction, and subtract the identity from the Hedin vertices).
-- Discuss what changes if the bare interaction is non-local or retarded.
+- Discuss what changes if the bare interaction is non-local or retarded (in the Keldysh formalism, retarded boson-mediated interactions such as Holstein phonons preserve the $2\times 2$ bosonic Keldysh structure in their channel; see the [note on retarded boson-mediated interactions](keldysh_formalism.md#retarded-boson-interactions)).
 - Add references to the original literature on SBE theory.
 :::
 

@@ -13,7 +13,7 @@ We work in the Matsubara formalism throughout, and we specialize to a system wit
 :::{important} Scope of the simplifications below
 Several steps on this page rely on the objects involved being *scalars* in every degree of freedom other than spin and the bosonic transfer variable. Concretely, we assume a single band with no orbital index, and we work in the Matsubara formalism, so that there are no Keldysh indices either. Under these assumptions the bosonic Dyson equation for the screened interaction decouples into two *scalar* equations that can be solved by ordinary division, and the density and magnetic ladders reduce to geometric series in a single scalar.
 
-None of the structural results change in the presence of orbital or Keldysh indices (the SBE equations, the spin projections of the loop products and the $\tfrac{1}{4}/\tfrac{3}{4}$ weights all carry over unchanged), but the closed-form expressions do not. With additional indices the bosonic Dyson equation becomes a genuine matrix equation in those indices at every $(\omega, \mathbf{q})$, and the "division" below has to be replaced by a matrix inversion. The same caveat applies to the RPA susceptibilities and to the Stoner criterion, which then involves the leading eigenvalue of a matrix rather than a scalar. That generalization is carried out in the section on [closed-form ladder resummation with additional indices](#closed-form-ladder-resummation-with-additional-indices), which replaces the division by a pointwise matrix inversion, states the Stoner criterion as a condition on the leading eigenvalue, and shows that the susceptibilities then require amputating the outer bare vertices rather than dividing by $U^2$.
+None of the structural results change in the presence of orbital or Keldysh indices (the SBE equations, the spin projections of the loop products and the $\tfrac{1}{4}/\tfrac{3}{4}$ weights all carry over unchanged), but the closed-form expressions do not. With additional indices the bosonic Dyson equation becomes a genuine matrix equation in those indices at every $(\omega, \mathbf{q})$, and the "division" below has to be replaced by a matrix inversion. The same caveat applies to the RPA susceptibilities and to the Stoner criterion, which then involves the leading eigenvalue of a matrix rather than a scalar. That generalization is carried out in the section on [closed-form ladder resummation with additional indices](#closed-form-ladder-resummation-with-additional-indices), which replaces the division by a pointwise matrix inversion, states the Stoner criterion as a condition on the leading eigenvalue, and shows that the susceptibilities then require amputating the outer bare vertices rather than dividing by $U^2$. When the additional indices are Keldysh indices, this $16\times 16$ problem collapses further to a $2\times 2$ triangular bosonic Dyson equation in bosonic Keldysh indices, as shown in [simplification for Keldysh indices](#simplification-for-keldysh-indices).
 :::
 
 :::{note}
@@ -406,6 +406,7 @@ The rung of this series carries the same two factors as $M_c$ but in the opposit
 
 again at fixed $(\omega, \mathbf{q})$. The indices $k_1$ and $k_4$ are spectators here too, so the block structure noted for $M_c$ carries over unchanged. Dropping the indices collapses both orders to the same product $F_{0,c} P^{ph}$, which is why a single map sufficed in the scalar case.
 
+(chi-not-w-over-u2)=
 :::{warning} $\chi_c$ is not $\widetilde{W}_c / U^2$ once the indices are present
 The two objects are built from the same ladder, and differ only in what sits at its two ends:
 
@@ -417,6 +418,27 @@ While $F_{0,c} = \mp U$ is a number, those two end vertices are nothing but the 
 :::
 
 These are RPA susceptibilities in the strict sense only if $P^{ph}$ is built from bare propagators. The same caveat as in the scalar case applies here verbatim.
+
+(simplification-for-keldysh-indices)=
+### Simplification for Keldysh indices
+
+When the additional indices are two-valued Keldysh indices (for a single band), the $16\times 16$ matrix inversions above simplify dramatically. Projecting each leg pair onto the orthonormal bare three-point vertices $\gamma_0^\kappa$ ($\kappa \in \{1, 2\}$) introduced in the section on [bosonic Keldysh indices and reduced two-particle structure](keldysh_formalism.md#bosonic-keldysh-indices-and-reduced-two-particle-structure) collapses the density and magnetic ladders to $2\times 2$ triangular [bosonic Dyson equations](keldysh_formalism.md#bosonic-dyson-equation-keldysh) in $\kappa_1, \kappa_2 \in \{1, 2\}$:
+\begin{align}
+    \chi_{d/m}^{R}(\omega) &= \frac{P^{ph, R}(\omega)}{1 \pm U P^{ph, R}(\omega)}\, , &
+    \chi_{d/m}^{A}(\omega) &= \frac{P^{ph, A}(\omega)}{1 \pm U P^{ph, A}(\omega)} = \left[\chi_{d/m}^{R}(\omega)\right]^*\, , \\
+    \widetilde{W}_{d/m}^{R,A,K}(\omega) &= U^2 \chi_{d/m}^{R,A,K}(\omega)\, , &
+    W_{d/m}^{K}(\omega) &= \widetilde{W}_{d/m}^{K}(\omega) = W_{d/m}^{R}(\omega)\, P^{ph, K}(\omega)\, W_{d/m}^{A}(\omega)\, ,
+\end{align}
+with the upper sign for $d$, the lower sign for $m$, $W_{d/m}^{R/A}(\omega) = \mp U / (1 \pm U P^{ph, R/A}(\omega))$, and the projected bare $2\times 2$ particle-hole bubble $P^{ph, R/A/K}(\omega)$ of the [Keldysh chapter](keldysh_formalism.md#projected-bosonic-objects). The entire nonzero spectrum of the $16\times 16$ rung $M(\omega)$ reduces to $-U P^{ph, R}(\omega)$ and $-U P^{ph, A}(\omega)$, so the magnetic Stoner criterion is simply $U P^{ph, R}(\omega) \to 1$.
+
+This also resolves the [warning above](#chi-not-w-over-u2) for the Keldysh case: in the $16$-component basis $\chi_c$ cannot be recovered from $\widetilde{W}_c$ because the map $\chi_c \mapsto F_{0,c} \bullet \chi_c \bullet F_{0,c}$ has rank $4$ and annihilates the $12$ branch-mixing components of $\chi_c$. Once projected onto the physical $2\times 2$ bosonic basis $\chi_{d/m}^{\kappa_2 \kappa_1}$, however, no information is lost on the branch-diagonal subspace and $\widetilde{W}_{d/m}^{R,A,K} = U^2 \chi_{d/m}^{R,A,K}$ holds directly, component by component.
+
+Closing the $ph$ self-energy loop with the $2\times 2$ bosonic kernel $K^{\kappa_1 \kappa_2}(\Omega) \equiv \frac{1}{4}\widetilde{W}_d^{\kappa_1 \kappa_2}(\Omega) + \frac{3}{4}\widetilde{W}_m^{\kappa_1 \kappa_2}(\Omega)$ via $\Sigma_{\mathrm{dyn}}^{k_1 k_2}(\nu) = \int_\Omega \sum_{\kappa_1, \kappa_2} K^{\kappa_1 \kappa_2}(\Omega) [\gamma_0^{\kappa_1} G(\nu - \Omega) \gamma_0^{\kappa_2}]_{k_1 k_2}$ gives the Keldysh $GW$ self-energy convolutions directly (with the factor $\frac{1}{2}$ coming from $\gamma_0^{\kappa_1}\gamma_0^{\kappa_2}$):
+\begin{align}
+    \Sigma^{R}(\nu) - \Sigma_{\mathrm{H}} &= \frac{1}{2} \int_\Omega \left[ K^{R}(\Omega)\, G^{K}(\nu - \Omega) + K^{K}(\Omega)\, G^{R}(\nu - \Omega) \right]\, , \\
+    \Sigma^{K}(\nu) &= \frac{1}{2} \int_\Omega \left[ K^{R}(\Omega)\, G^{R}(\nu - \Omega) + K^{A}(\Omega)\, G^{A}(\nu - \Omega) + K^{K}(\Omega)\, G^{K}(\nu - \Omega) \right]\, ,
+\end{align}
+with $\Sigma^{A}(\nu) = [\Sigma^{R}(\nu)]^*$ by [Keldysh conjugation](keldysh_formalism.md#two-point-conjugation), $\Sigma^{22}(\nu) = 0$ by analyticity, and the static Hartree shift $\Sigma_{\mathrm{H}} = U n$ entering $\Sigma^{R}$ and $\Sigma^{A}$ only.
 
 (which-form-of-the-schwinger-dyson-equation)=
 ## Which form of the Schwinger-Dyson equation?

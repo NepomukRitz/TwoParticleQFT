@@ -285,6 +285,41 @@ The SDE becomes exact only when one of the two bare vertices is promoted to the 
 must be used, with $\Phi^{ph}_{d/m} = F_{d/m} \bullet \chi_0^{ph} \bullet F_{0,d/m}$ (the spin table above holds for $A \neq B$ as well). The vertex is then no longer independent of the fermionic variables, and both of its fermionic arguments are set to the loop variables $\nu'$ and $\mathbf{k}'$, as derived above.
 :::
 
+::::{note} Reduction to bosonic Keldysh indices
+Using the orthonormal [bosonic Keldysh projection](keldysh_formalism.md#bosonic-keldysh-indices-and-reduced-two-particle-structure), the $16$-component second-order vertex $\Phi^{ph}_{(2)}$ collapses to the $2\times 2$ vertex-type matrix $\Phi^{ph}_{(2)} = F_0 P_{0,ph} F_0$, whose nonzero components are simply
+\begin{align}
+    \Phi_{(2)}^{ph, R/A/K}(\omega, \mathbf{q}) = U^2\, P_{0,ph}^{R/A/K}(\omega, \mathbf{q})\, ,
+\end{align}
+with $P_{0,ph}^{R/A/K}$ the projected bare $2\times 2$ particle-hole bubble of the [Keldysh chapter](keldysh_formalism.md#projected-bosonic-objects). Closing the self-energy loop gives the Keldysh PT2 self-energy directly from $P_{0,ph}^{R/A/K}$, without ever constructing $16$-component objects:
+\begin{align}
+    \Sigma^{(2), R}(\nu, \mathbf{k}) &= \frac{U^2}{2} \int_{\nu', \mathbf{k}'} \left[ P_{0,ph}^{R}(\nu - \nu', \mathbf{k} - \mathbf{k}')\, G_0^{K}(\nu', \mathbf{k}') + P_{0,ph}^{K}(\nu - \nu', \mathbf{k} - \mathbf{k}')\, G_0^{R}(\nu', \mathbf{k}') \right]\, , \\
+    \Sigma^{(2), K}(\nu, \mathbf{k}) &= \frac{U^2}{2} \int_{\nu', \mathbf{k}'} \left[ P_{0,ph}^{R}(\nu - \nu', \mathbf{k} - \mathbf{k}')\, G_0^{R}(\nu', \mathbf{k}') + P_{0,ph}^{A}(\nu - \nu', \mathbf{k} - \mathbf{k}')\, G_0^{A}(\nu', \mathbf{k}') + P_{0,ph}^{K}(\nu - \nu', \mathbf{k} - \mathbf{k}')\, G_0^{K}(\nu', \mathbf{k}') \right]\, ,
+\end{align}
+with $\Sigma^{(2), A}(\nu, \mathbf{k}) = [\Sigma^{(2), R}(\nu, \mathbf{k})]^*$ by [Keldysh conjugation](keldysh_formalism.md#two-point-conjugation) and $\Sigma^{(2), 22} = 0$.
+
+:::{dropdown} Explicit calculation
+With $F_0^{\kappa_1 \kappa_2} = \bigl(\begin{smallmatrix} 0 & -U \\ -U & 0 \end{smallmatrix}\bigr)$ and $(P_{0,ph}^{\kappa_2 \kappa_1}) = \bigl(\begin{smallmatrix} 0 & P_{0,ph}^A \\ P_{0,ph}^R & P_{0,ph}^K \end{smallmatrix}\bigr)$, the $2\times 2$ matrix product is
+\begin{align}
+    \left(\Phi_{(2)}^{ph,\, \kappa_1 \kappa_2}\right) =
+    \begin{pmatrix} 0 & -U \\ -U & 0 \end{pmatrix}
+    \begin{pmatrix} 0 & P_{0,ph}^{A} \\ P_{0,ph}^{R} & P_{0,ph}^{K} \end{pmatrix}
+    \begin{pmatrix} 0 & -U \\ -U & 0 \end{pmatrix}
+    = U^2 \begin{pmatrix} P_{0,ph}^{K} & P_{0,ph}^{R} \\ P_{0,ph}^{A} & 0 \end{pmatrix}\, ,
+\end{align}
+which gives $\Phi_{(2)}^{ph, R/A/K} = U^2 P_{0,ph}^{R/A/K}$ and $\Phi_{(2)}^{ph,\, 22} = 0$. Substituting the $ph$ reconstruction $[\Phi_{(2)}^{ph}]^{k_1 k_2 k_3 k_4} = \sum_{\kappa_1, \kappa_2} [\gamma_0^{\kappa_1}]_{k_1 k_4}\, \Phi_{(2)}^{ph,\, \kappa_1 \kappa_2}\, [\gamma_0^{\kappa_2}]_{k_2 k_3}$ into $\Sigma^{(2), k_1 k_2}(\nu, \mathbf{k}) = \int_{\nu', \mathbf{k}'} [\Phi_{(2)}^{ph}]^{k_1 k_2 k_3 k_4}(\nu - \nu', \mathbf{k} - \mathbf{k}')\, G_0^{k_4 k_3}(\nu', \mathbf{k}')$ turns the Keldysh sum into
+\begin{align}
+    \Sigma^{(2), k_1 k_2}(\nu, \mathbf{k}) = \int_{\nu', \mathbf{k}'} \sum_{\kappa_1, \kappa_2 \in \{1, 2\}} \Phi_{(2)}^{ph,\, \kappa_1 \kappa_2}(\nu - \nu', \mathbf{k} - \mathbf{k}') \left[\gamma_0^{\kappa_1}\, G_0(\nu', \mathbf{k}')\, \gamma_0^{\kappa_2}\right]_{k_1 k_2}\, .
+\end{align}
+Evaluating the three nonzero matrix products with $\gamma_0^1 = \sigma_x / \sqrt{2}$, $\gamma_0^2 = \mathbb{1} / \sqrt{2}$, and $G_0 = \bigl(\begin{smallmatrix} 0 & G_0^A \\ G_0^R & G_0^K \end{smallmatrix}\bigr)$,
+\begin{align}
+    \gamma_0^1 G_0 \gamma_0^2 &= \frac{1}{2} \begin{pmatrix} G_0^R & G_0^K \\ 0 & G_0^A \end{pmatrix}\, , &
+    \gamma_0^2 G_0 \gamma_0^1 &= \frac{1}{2} \begin{pmatrix} G_0^A & 0 \\ G_0^K & G_0^R \end{pmatrix}\, , &
+    \gamma_0^1 G_0 \gamma_0^1 &= \frac{1}{2} \begin{pmatrix} G_0^K & G_0^R \\ G_0^A & 0 \end{pmatrix}\, ,
+\end{align}
+and multiplying by $\Phi_{(2)}^{ph, R}$, $\Phi_{(2)}^{ph, A}$, and $\Phi_{(2)}^{ph, K}$, respectively, directly yields $\Sigma^{(2), R}$, $\Sigma^{(2), A}$, and $\Sigma^{(2), K}$, while $\Sigma^{(2), 22} = \frac{U^2}{2} \int_{\nu', \mathbf{k}'} [P_{0,ph}^R(\nu - \nu') G_0^A(\nu') + P_{0,ph}^A(\nu - \nu') G_0^R(\nu')] = 0$ by analyticity. $\checkmark$
+:::
+::::
+
 ## Fourier convolution
 
 Both loops evaluated above are convolutions: the bubble ties the two propagators together at a fixed transfer $(\omega, \mathbf{q})$, and the closing loop of the self-energy probes $\Phi^{ph}_{(2)}$ at $\omega = \nu - \nu'$ and $\mathbf{q} = \mathbf{k} - \mathbf{k}'$. Each therefore becomes a *pointwise product* after transforming to time and space, which is what makes the second-order expressions cheap to evaluate numerically: two nested integrations are replaced by a handful of transforms and one multiplication.
@@ -376,6 +411,20 @@ Beware that the two propagators inherited from the bubble carry *opposite* time 
 
 :::{note}
 This form makes the structure of the second-order self-energy particularly transparent: it is the familiar product of three propagators in the time domain, antisymmetrized by the two Hugenholtz vertices. For the Hubbard interaction, where $\Sigma^{(2)}$ reduces to a single spin component as shown above, it is the real-frequency Keldysh counterpart of the textbook expression $\Sigma^{(2)}(\tau) = -U^2 G(\tau)^2 G(-\tau)$.
+:::
+
+:::{note} Reduced $2\times 2$ time-domain formulas
+Projecting the time-domain bubble onto [bosonic Keldysh indices](keldysh_formalism.md#projected-bosonic-objects) reduces the $9$ nonzero slots of $[\chi_0^{0,ph}]$ and the $16$ slots of $\Phi^{ph}_{(2)}$ to just *two* independent bosonic components $P_{0,ph}^{R}(t, \mathbf{x})$ and $P_{0,ph}^{K}(t, \mathbf{x})$ (with $P_{0,ph}^{A}(t, \mathbf{x}) = [P_{0,ph}^{R}(-t, -\mathbf{x})]^*$ and $P_{0,ph}^{11}(t, \mathbf{x}) = 0$):
+\begin{align}
+    P_{0,ph}^{R}(t, \mathbf{x}) &= \frac{\zeta}{2 i} \left[ G_0^{R}(t, \mathbf{x})\, G_0^{K}(-t, -\mathbf{x}) + G_0^{K}(t, \mathbf{x})\, G_0^{A}(-t, -\mathbf{x}) \right]\, , \\
+    P_{0,ph}^{K}(t, \mathbf{x}) &= \frac{\zeta}{2 i} \left[ G_0^{K}(t, \mathbf{x})\, G_0^{K}(-t, -\mathbf{x}) + G_0^{R}(t, \mathbf{x})\, G_0^{A}(-t, -\mathbf{x}) + G_0^{A}(t, \mathbf{x})\, G_0^{R}(-t, -\mathbf{x}) \right]\, ,
+\end{align}
+and the second-order self-energy follows from a single forward transform $\Sigma^{(2), R/K}(\nu, \mathbf{k}) = \mathcal{F}\{\Sigma^{(2), R/K}\}(\nu, \mathbf{k})$ of
+\begin{align}
+    \Sigma^{(2), R}(t, \mathbf{x}) &= \frac{U^2}{2 i} \left[ P_{0,ph}^{R}(t, \mathbf{x})\, G_0^{K}(t, \mathbf{x}) + P_{0,ph}^{K}(t, \mathbf{x})\, G_0^{R}(t, \mathbf{x}) \right]\, , \\
+    \Sigma^{(2), K}(t, \mathbf{x}) &= \frac{U^2}{2 i} \left[ P_{0,ph}^{R}(t, \mathbf{x})\, G_0^{R}(t, \mathbf{x}) + P_{0,ph}^{A}(t, \mathbf{x})\, G_0^{A}(t, \mathbf{x}) + P_{0,ph}^{K}(t, \mathbf{x})\, G_0^{K}(t, \mathbf{x}) \right]\, ,
+\end{align}
+with $\Sigma^{(2), A}(\nu, \mathbf{k}) = [\Sigma^{(2), R}(\nu, \mathbf{k})]^*$ and $\Sigma^{(2), 22}(t, \mathbf{x}) = 0$ (since $P_{0,ph}^{R}(t, \mathbf{x})$ vanishes for $t < 0$ and $G_0^{A}(t, \mathbf{x})$ vanishes for $t > 0$).
 :::
 
 :::{danger} To do

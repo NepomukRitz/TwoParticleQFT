@@ -312,6 +312,14 @@ so the static singlet ladder can become singular only for an attractive interact
 
 :::{note}
 With additional indices (see the [scope](#flex-scope)), the $pp$ ladder is summed by a pointwise matrix inversion in the same way as the $ph$ ladder. The two rungs contract different legs, however: in $F_0 \circ \chi_0^{ph} \circ X$ the legs 1 and 4 of the result are those of $X$, whereas in $F_0 \circ \chi_0^{pp} \circ X$ the legs 2 and 4 are, as can be read off from the channel connectors. The block structure of the rung described in the section on [closed-form ladder resummation](gw_approximation.md#closed-form-ladder-resummation-with-additional-indices) therefore involves a different pair of spectator indices for $pp$. The vanishing of the triplet ladder carries over as long as the additional indices do not open a triplet component of the bare interaction. This is the case for Keldysh indices, but not in general for orbital indices, where an interorbital interaction can act between electrons of equal spin.
+
+In the Keldysh formalism (for a single band), projecting onto [bosonic Keldysh indices](keldysh_formalism.md#bosonic-keldysh-indices-and-reduced-two-particle-structure) collapses this $16\times 16$ singlet $pp$ inversion to the same $2\times 2$ triangular [bosonic Dyson equation](keldysh_formalism.md#bosonic-dyson-equation-keldysh) as in the $ph$ channel, now with $F_{0,s} = -2U$ and the projected bare $pp$ bubble $P^{pp, R/A/K}$ from the [Keldysh chapter](keldysh_formalism.md#projected-bosonic-objects):
+\begin{align}
+    \chi_s^{R}(\omega) &= \frac{P^{pp, R}(\omega)}{1 + 2 U P^{pp, R}(\omega)}\, , &
+    \widetilde{W}_s^{R,A,K}(\omega) &= 4 U^2 \chi_s^{R,A,K}(\omega)\, , &
+    W_s^{K}(\omega) &= \widetilde{W}_s^{K}(\omega) = W_s^{R}(\omega)\, P^{pp, K}(\omega)\, W_s^{A}(\omega)\, ,
+\end{align}
+with $\chi_s^{A}(\omega) = [\chi_s^{R}(\omega)]^*$ and $W_s^{R}(\omega) = -2U / (1 + 2 U P^{pp, R}(\omega))$.
 :::
 
 ### Self-energy
@@ -358,6 +366,36 @@ Inserting the scalar ladders of the [previous subsection](#flex-screened-interac
     \Sigma(\nu) = U n + U^2 \int_{\nu'} G(\nu') \left[ \frac{1}{2} \chi_d + \frac{3}{2} \chi_m - P^{ph} \right]\!(\nu - \nu') + 4 U^3 \int_{\nu'} G(\nu') \left[ \frac{\left(P^{pp}\right)^2}{1 + 2U P^{pp}} \right]\!(-\nu - \nu') \, ,
 \end{align}
 with the Hartree term $\Sigma_\mathrm{H} = U n$ and the density per spin $n$, as on the [$GW$ page](gw_approximation.md#frequency-parametrization). For comparison, the $GW$ self-energy derived there is $\Sigma(\nu) = U n + U^2 \int_{\nu'} G(\nu') \left[ \frac{1}{4} \chi_d + \frac{3}{4} \chi_m \right](\nu - \nu')$.
+
+::::{note} Keldysh $2\times 2$ form of the $ph$ and $pp$ self-energy loops
+In the Keldysh formalism, the particle-hole part of the FLEX self-energy has the exact same convolution structure as in [$GW$](gw_approximation.md#simplification-for-keldysh-indices), with the $2\times 2$ bosonic kernel $K^{ph}_{\mathrm{FLEX}} = \frac{1}{2}\widetilde{W}_d + \frac{3}{2}\widetilde{W}_m - \Phi^{ph}_{(2), d}$ (where $\Phi^{ph, R/A/K}_{(2), d} = U^2 P^{ph, R/A/K}$).
+
+For the singlet particle-particle contribution, define the $2\times 2$ bosonic kernel $K_s^{\kappa_1 \kappa_2}(\Omega) \equiv \frac{\zeta}{2}\left[\widetilde{W}_s^{\kappa_1 \kappa_2}(\Omega) - \Phi^{pp, \kappa_1 \kappa_2}_{(2), s}(\Omega)\right]$ (with $\Phi^{pp, R/A/K}_{(2), s} = 4 U^2 P^{pp, R/A/K}$). Closing the $pp$ loop $[K_s \cdot G]_{12} = K_{s, 1 \tilde{2} \tilde{1} 2}\, G_{\tilde{2} \tilde{1}}$ with the $pp$ decomposition of the [Keldysh chapter](keldysh_formalism.md#projected-bosonic-objects) and substituting $\Omega = -\nu - \nu'$ yields the transposed $2\times 2$ contraction at the reflected argument $-\nu - \Omega$:
+\begin{align}
+    \Sigma_{pp}^{k_1 k_2}(\nu) = \int_\Omega \sum_{\kappa_1, \kappa_2 \in \{1, 2\}} K_s^{\kappa_1 \kappa_2}(\Omega)\, \left[\gamma_0^{\kappa_2}\, G(-\nu - \Omega)^{\mathsf{T}}\, \gamma_0^{\kappa_1}\right]_{k_1 k_2}\, ,
+\end{align}
+whose components read
+\begin{align}
+    \Sigma_{pp}^{R}(\nu) &= \frac{1}{2} \int_\Omega \left[ K_s^{A}(\Omega)\, G^{K}(-\nu - \Omega) + K_s^{K}(\Omega)\, G^{A}(-\nu - \Omega) \right]\, , \\
+    \Sigma_{pp}^{A}(\nu) &= \frac{1}{2} \int_\Omega \left[ K_s^{R}(\Omega)\, G^{K}(-\nu - \Omega) + K_s^{K}(\Omega)\, G^{R}(-\nu - \Omega) \right]\, , \\
+    \Sigma_{pp}^{K}(\nu) &= \frac{1}{2} \int_\Omega \left[ K_s^{R}(\Omega)\, G^{R}(-\nu - \Omega) + K_s^{A}(\Omega)\, G^{A}(-\nu - \Omega) + K_s^{K}(\Omega)\, G^{K}(-\nu - \Omega) \right]\, ,
+\end{align}
+with $\Sigma_{pp}^{22}(\nu) = \frac{1}{2} \int_\Omega \left[ K_s^{R}(\Omega)\, G^{A}(-\nu - \Omega) + K_s^{A}(\Omega)\, G^{R}(-\nu - \Omega) \right] = 0$. Notice the crucial difference from the $ph$ loop: because of the reflected argument $-\nu - \Omega$, the *advanced* functions $G^{A}(-\nu - \Omega)$ and $K_s^{A}(-\nu - \nu')$ are analytic in the upper half of the complex $\nu$ plane ($\operatorname{Im}\nu > 0$), so $\Sigma_{pp}^{R}$ pairs $K_s^{A}$ with $G^{K}$ and $K_s^{K}$ with $G^{A}$ rather than the retarded components.
+
+:::{dropdown} Explicit calculation
+Inserting $K_s^{k_1 k_{\tilde{2}} k_{\tilde{1}} k_2}(\Omega) = \sum_{\kappa_1, \kappa_2} [\gamma_0^{\kappa_1}]_{k_{\tilde{2}} k_2}\, K_s^{\kappa_1 \kappa_2}(\Omega)\, [\gamma_0^{\kappa_2}]_{k_1 k_{\tilde{1}}}$ into $\Sigma_{pp}^{k_1 k_2}(\nu) = \int_\Omega K_s^{k_1 k_{\tilde{2}} k_{\tilde{1}} k_2}(\Omega)\, G^{k_{\tilde{2}} k_{\tilde{1}}}(-\nu - \Omega)$ and using $G^{k_{\tilde{2}} k_{\tilde{1}}} = [G^{\mathsf{T}}]^{k_{\tilde{1}} k_{\tilde{2}}}$ gives
+\begin{align}
+    \Sigma_{pp}^{k_1 k_2}(\nu) = \int_\Omega \sum_{\kappa_1, \kappa_2} K_s^{\kappa_1 \kappa_2}(\Omega) \sum_{k_{\tilde{1}}, k_{\tilde{2}}} [\gamma_0^{\kappa_2}]_{k_1 k_{\tilde{1}}}\, [G(-\nu - \Omega)^{\mathsf{T}}]^{k_{\tilde{1}} k_{\tilde{2}}}\, [\gamma_0^{\kappa_1}]_{k_{\tilde{2}} k_2}\, .
+\end{align}
+With $G^{\mathsf{T}} = \bigl(\begin{smallmatrix} 0 & G^R \\ G^A & G^K \end{smallmatrix}\bigr)$, $\gamma_0^1 = \sigma_x / \sqrt{2}$, $\gamma_0^2 = \mathbb{1} / \sqrt{2}$, and $K_s^{22} = 0$, the three nonzero terms $(\kappa_1, \kappa_2) \in \{(1, 2), (2, 1), (1, 1)\}$ give
+\begin{align}
+    \gamma_0^2 G^{\mathsf{T}} \gamma_0^1 &= \frac{1}{2} \begin{pmatrix} G^R & 0 \\ G^K & G^A \end{pmatrix}\, , &
+    \gamma_0^1 G^{\mathsf{T}} \gamma_0^2 &= \frac{1}{2} \begin{pmatrix} G^A & G^K \\ 0 & G^R \end{pmatrix}\, , &
+    \gamma_0^1 G^{\mathsf{T}} \gamma_0^1 &= \frac{1}{2} \begin{pmatrix} G^K & G^A \\ G^R & 0 \end{pmatrix}\, .
+\end{align}
+Multiplying by $K_s^{12} = K_s^R$, $K_s^{21} = K_s^A$, and $K_s^{11} = K_s^K$, respectively, and reading off the $[1, 2]$ ($R$), $[2, 1]$ ($A$), $[1, 1]$ ($K$), and $[2, 2]$ entries reproduces the component equations above. In $\Sigma_{pp}^{22}$, $K_s^R(\Omega)$ and $G^A(-\nu - \Omega)$ are both analytic in the upper half of the complex $\Omega$ plane (and $K_s^A(\Omega)$ and $G^R(-\nu - \Omega)$ in the lower half), so the $\Omega$ integral vanishes. $\checkmark$
+:::
+::::
 
 ## Order counting
 
