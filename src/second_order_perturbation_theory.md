@@ -271,6 +271,8 @@ Collecting the spin result, the parametrization, and the Keldysh indices, the dy
 \end{align}
 with $F_0^{k_1 k_2 k_3 k_4} = -U/2$ for odd index sum and zero otherwise, and summation over repeated Keldysh indices implied. There are exactly two loops, and hence two factors of $\frac{1}{2\pi i}$ and two factors of $(2\pi)^{-d}$, and no further numerical prefactor.
 
+Note that this expression yields the decaying *dynamic* second-order self-energy $\Sigma^{(2)}$; the static first-order Hartree contribution $\Sigma_{\mathrm{H}}^{R/A} = U n$, $\Sigma_{\mathrm{H}}^K = 0$ is discussed in the [Keldysh Hartree section](keldysh_formalism.md#keldysh-hartree) and can be absorbed exactly into the bare propagator $G_{0,\mathrm{H}}$ ([Dyson invariance](keldysh_formalism.md#dyson-hartree-invariance)).
+
 :::{note}
 Two practical simplifications follow from causality. Since $G^{11} = 0$, the bubble $[\chi_0^{0,ph}]^{k_4 k_3 k_2 k_1}$ vanishes whenever $k_1 = k_2 = 1$ or $k_3 = k_4 = 1$, which removes seven of its sixteen components. Since $F_0^{k_1 k_2 k_3 k_4}$ is nonzero only for an odd index sum, only eight of the sixteen vertex components contribute at each end. Finally, $\Sigma^{22} = 0$ identically.
 :::

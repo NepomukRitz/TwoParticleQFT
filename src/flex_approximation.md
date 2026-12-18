@@ -365,7 +365,7 @@ Inserting the scalar ladders of the [previous subsection](#flex-screened-interac
 \begin{align}
     \Sigma(\nu) = U n + U^2 \int_{\nu'} G(\nu') \left[ \frac{1}{2} \chi_d + \frac{3}{2} \chi_m - P^{ph} \right]\!(\nu - \nu') + 4 U^3 \int_{\nu'} G(\nu') \left[ \frac{\left(P^{pp}\right)^2}{1 + 2U P^{pp}} \right]\!(-\nu - \nu') \, ,
 \end{align}
-with the Hartree term $\Sigma_\mathrm{H} = U n$ and the density per spin $n$, as on the [$GW$ page](gw_approximation.md#frequency-parametrization). For comparison, the $GW$ self-energy derived there is $\Sigma(\nu) = U n + U^2 \int_{\nu'} G(\nu') \left[ \frac{1}{4} \chi_d + \frac{3}{4} \chi_m \right](\nu - \nu')$.
+with the Hartree term $\Sigma_\mathrm{H} = U n$ and the density per spin $n$, as on the [$GW$ page](gw_approximation.md#frequency-parametrization). For comparison, the $GW$ self-energy derived there is $\Sigma(\nu) = U n + U^2 \int_{\nu'} G(\nu') \left[ \frac{1}{4} \chi_d + \frac{3}{4} \chi_m \right](\nu - \nu')$. In the real-frequency Keldysh formalism, $\Sigma_{\mathrm{H}}^{R/A} = U n$ and $\Sigma_{\mathrm{H}}^K = 0$ ([Keldysh Hartree self-energy](keldysh_formalism.md#keldysh-hartree)) can be absorbed exactly into $G_{0,\mathrm{H}}$ ([Dyson invariance](keldysh_formalism.md#dyson-hartree-invariance)).
 
 ::::{note} Keldysh $2\times 2$ form of the $ph$ and $pp$ self-energy loops
 In the Keldysh formalism, the particle-hole part of the FLEX self-energy has the exact same convolution structure as in [$GW$](gw_approximation.md#simplification-for-keldysh-indices), with the $2\times 2$ bosonic kernel $K^{ph}_{\mathrm{FLEX}} = \frac{1}{2}\widetilde{W}_d + \frac{3}{2}\widetilde{W}_m - \Phi^{ph}_{(2), d}$ (where $\Phi^{ph, R/A/K}_{(2), d} = U^2 P^{ph, R/A/K}$).

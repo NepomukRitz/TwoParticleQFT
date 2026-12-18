@@ -7,9 +7,13 @@ The tables on this page provide an overview of the main symbols and notations us
 | Object | Symbol used here | Other commonly used symbols |
 |:-------|------------------|----------------------|
 | Bare propagator | $G_0$ | $G^{0}$ |
+| Hartree-shifted bare propagator | $G_{0,\mathrm{H}}$ | $\widetilde{G}_0$, $G_0^{\mathrm{HF}}$ |
 | Dressed propagator | $G$ | $g$ (local) |
+| Single-particle density matrix (occupation per spin) | $n_{o_2 o_1}$ ($n_o$, $n$) | $\rho_{o_2 o_1}$, $\langle c^\dagger_{o_1} c_{o_2} \rangle$ |
 | Bubble (i.e. propgator pair) | $\chi_0$ | $\chi^{0}$, $\Pi$, $(GG)$ |
 | Self-energy | $\Sigma$ | - |
+| Hartree (static) self-energy | $\Sigma_{\mathrm{H}}$ | $\Sigma^{\mathrm{H}}$, $\Sigma_\infty$, $\Sigma^{\mathrm{static}}$ |
+| Dynamic (decaying) self-energy | $\Sigma_{\mathrm{dyn}}$ | $\widetilde{\Sigma}$, $\Sigma^{\mathrm{dyn}}$ |
 | Bare four-point vertex | $F_0$ | $U$, $V$, $\Gamma_{0}$, $\Gamma^{0}$, $f$ (for dual fermions) |
 | Full four-point vertex | $F$ | $\Gamma$, $\Gamma^{(4)}$, $\Gamma^*$, $f$ (local), $V$, $L^X$ |
 | Four-point Green's function | $G^{(4)}$ | $g^{(4)}$ (local), $G_2$ |
@@ -34,6 +38,7 @@ The tables on this page provide an overview of the main symbols and notations us
 | Hedin vertices in channel $r$ | ($\gamma^r$, $\overline{\gamma}^r$) | ($\lambda_r$, $\bar{\lambda}_r$), ($\Lambda_r$, $\bar{\Lambda}_r$), ($h^r$, $\bar{h}^r$) |
 | polarization in channel $r$ | $P^r$ | $\Pi_r$, $\pi_r$, $P_r$ |
 | dynamic (decaying) part of the screened interaction | $\widetilde{W}^r$ | - |
+| dynamic (decaying) part of the Hedin vertices in channel $r$ | ($\widetilde{\gamma}^r$, $\widetilde{\overline{\gamma}}^r$) | - |
 | one bubble insertion into the $ph$ ladder, as a linear map | $M$ | - |
 
 ## Fluctuation exchange (FLEX) approximation
@@ -64,3 +69,5 @@ The tables on this page provide an overview of the main symbols and notations us
 | fermionic Keldysh indices | $k_i \in \{1, 2\}$ | $\alpha_i$ |
 | bosonic (projected) Keldysh indices | $\kappa_i \in \{1, 2\}$ | $a_i, b_i \in \{q, \mathrm{cl}\}$ |
 | bare three-point Keldysh vertex | $\gamma_0^\kappa$ | $\gamma^{q/\mathrm{cl}}$, $\tau^{1,0}/\sqrt{2}$ |
+| normal-ordered equal-time propagator | $G_{\mathrm{n.o.}}(t, t)$ | $G(t, t^+)$ |
+| Keldysh component of the bare inverse propagator | $\Delta_{\mathrm{eff}}^K$ | $\Delta^K$ (bath hybridization), $-[G_0^{-1}]^{11}$ |

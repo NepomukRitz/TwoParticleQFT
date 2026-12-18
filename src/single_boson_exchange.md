@@ -110,6 +110,8 @@ The SDE can therefore be written as
     &= \frac{1}{2} G \cdot (F_0 + \overline{\gamma}^{ph} \bullet W^{ph}) \, .
 \end{align}
 
+As in the [$GW$](gw_approximation.md#frequency-parametrization) and [FLEX](flex_approximation.md#flex-result) pages, splitting off the bare interaction in $W^r = F_0 + \widetilde{W}^r$ and the unit in $\gamma^r = \mathbf{1}^r + \widetilde{\gamma}^r$ (and $\overline{\gamma}^r = \mathbf{1}^r + \widetilde{\overline{\gamma}}^r$) separates the static Hartree shift $\Sigma_{\mathrm{H}} = \zeta F_0 \cdot G$ ($= U n$ for the Hubbard interaction) from the decaying dynamic self-energy; in the Keldysh formalism, see the [Keldysh Hartree](keldysh_formalism.md#keldysh-hartree) and [Dyson invariance](keldysh_formalism.md#dyson-hartree-invariance) sections.
+
 :::{danger} To do
 - Add diagrammatic representations of the SBE equations. 
 - Elaborate on the relation to the parquet equations. In particular, introduce multi-boson exchange diagrams.

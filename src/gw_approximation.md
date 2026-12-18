@@ -214,7 +214,7 @@ Finally, splitting off the static contribution and using $\widetilde{W}_{d/m} = 
 \begin{align}
     \Sigma(\nu) = U n + U^2 \int_{\nu'} G(\nu') \left[ \frac{1}{4} \chi_{d}(\nu - \nu') + \frac{3}{4} \chi_{m}(\nu - \nu') \right] \, ,
 \end{align}
-with the density per spin $n = \int_\nu G(\nu) e^{i\nu 0^+}$.
+with the density per spin $n = \int_\nu G(\nu) e^{i\nu 0^+}$. For the real-frequency Keldysh evaluation of $n$ and $\Sigma_{\mathrm{H}} = U n$ (including why the equal-time normal-ordering prescription is essential in the rotated Keldysh basis), see the [Keldysh equal-time](keldysh_formalism.md#keldysh-equal-time) and [Hartree](keldysh_formalism.md#keldysh-hartree) sections.
 
 :::{dropdown} The static contribution
 Each spin channel contributes its bare interaction *twice*: once from the explicit $F_0$ in $\Sigma \simeq \tfrac{1}{2} G \cdot (F_0 + W^{ph})$, and once from the bare part of the screened interaction itself, since $W^{ph}_{d/m} = F_{0,d/m} + \widetilde{W}^{ph}_{d/m}$. This is the origin of the factors of two in
@@ -438,7 +438,7 @@ Closing the $ph$ self-energy loop with the $2\times 2$ bosonic kernel $K^{\kappa
     \Sigma^{R}(\nu) - \Sigma_{\mathrm{H}} &= \frac{1}{2} \int_\Omega \left[ K^{R}(\Omega)\, G^{K}(\nu - \Omega) + K^{K}(\Omega)\, G^{R}(\nu - \Omega) \right]\, , \\
     \Sigma^{K}(\nu) &= \frac{1}{2} \int_\Omega \left[ K^{R}(\Omega)\, G^{R}(\nu - \Omega) + K^{A}(\Omega)\, G^{A}(\nu - \Omega) + K^{K}(\Omega)\, G^{K}(\nu - \Omega) \right]\, ,
 \end{align}
-with $\Sigma^{A}(\nu) = [\Sigma^{R}(\nu)]^*$ by [Keldysh conjugation](keldysh_formalism.md#two-point-conjugation), $\Sigma^{22}(\nu) = 0$ by analyticity, and the static Hartree shift $\Sigma_{\mathrm{H}} = U n$ entering $\Sigma^{R}$ and $\Sigma^{A}$ only.
+with $\Sigma^{A}(\nu) = [\Sigma^{R}(\nu)]^*$ by [Keldysh conjugation](keldysh_formalism.md#two-point-conjugation), $\Sigma^{22}(\nu) = 0$ by analyticity, and the static Hartree shift $\Sigma_{\mathrm{H}} = U n$ entering $\Sigma^{R}$ and $\Sigma^{A}$ only (see [Hartree self-energy in Keldysh space](keldysh_formalism.md#keldysh-hartree) and [absorbing $\Sigma_{\mathrm{H}}$ into $G_{0,\mathrm{H}}$](keldysh_formalism.md#dyson-hartree-invariance)).
 
 (which-form-of-the-schwinger-dyson-equation)=
 ## Which form of the Schwinger-Dyson equation?
