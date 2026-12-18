@@ -158,67 +158,67 @@ where the component $G^{11}$ vanishes by construction. $G^R(t_2, t_1) = -i \lang
 (keldysh-equal-time)=
 #### Equal-time limit ($t_1 = t_2$) and occupation in Keldysh space
 
-At equal times $t_2 = t_1 \equiv t$, the contour-ordered propagators $G^{--}(t, t)$ and $G^{++}(t, t)$ are discontinuous across $t_2 - t_1 = 0$ and must be assigned a point-splitting prescription. Two distinct prescriptions arise:
+At equal times $t_2 = t_1 \equiv t$, the contour-ordered propagators $G^{--}(t, t)$ and $G^{++}(t, t)$ are discontinuous across $t_2 - t_1 = 0$ and must be assigned a point-splitting prescription. Continuing to suppress non-Keldysh indices as above, two distinct prescriptions arise:
 
 1. **Normal ordering (operator expectation values and interaction vertices).** In a normal-ordered Hamiltonian, every creation field $\overline{c}(t)$ acts *later* along the contour than the annihilation field $c(t)$ at the same physical time $t$. On the forward branch ($-$), which runs toward increasing $t$, this means $t_1 = t^+ \equiv t + 0^+$; on the backward branch ($+$), which runs toward *decreasing* $t$, this means $t_1 = t^- \equiv t - 0^+$. Consequently, on *both* branches the equal-time normal-ordered propagator equals the lesser function:
    \begin{align}
-       G^{--}_{o_2 o_1}(t, t^+) = G^{++}_{o_2 o_1}(t, t^-) = G^{<}_{o_2 o_1}(t, t) = -\zeta i \langle \overline{c}_{o_1}(t)\, c_{o_2}(t) \rangle \equiv -\zeta i\, n_{o_2 o_1} \, ,
+       G^{--}(t, t^+) = G^{++}(t, t^-) = G^{<}(t, t) = -\zeta i \langle \overline{c}(t)\, c(t) \rangle \equiv -\zeta i\, n \, ,
    \end{align}
-   where $n_{o_2 o_1} = \langle \overline{c}_{o_1}(t)\, c_{o_2}(t) \rangle$ is the single-particle density matrix (for fermions, $\zeta = -1$, $G^<_{o_2 o_1}(t, t) = i\, n_{o_2 o_1}$, and the diagonal entry $n_{oo} = n_o \in [0, 1]$ is the occupation per spin of orbital $o$). Using the canonical (anti)commutation relation $[c_{o_2}(t), \overline{c}_{o_1}(t)]_\zeta = \delta_{o_2 o_1}$, the greater function is
+   where $n = \langle \overline{c}(t)\, c(t) \rangle$ is the occupation per spin (for fermions, $\zeta = -1$, $G^<(t, t) = i\, n$ with $n \in [0, 1]$). Using the canonical (anti)commutation relation $[c(t), \overline{c}(t)]_\zeta = 1$, the greater function is
    \begin{align}
-       G^{>}_{o_2 o_1}(t, t) = -i \langle c_{o_2}(t)\, \overline{c}_{o_1}(t) \rangle = -i\left(\delta_{o_2 o_1} + \zeta\, n_{o_2 o_1}\right) \, ,
+       G^{>}(t, t) = -i \langle c(t)\, \overline{c}(t) \rangle = -i\left(1 + \zeta\, n\right) \, ,
    \end{align}
    so the redundancy $G^{--} + G^{++} = G^{-+} + G^{+-}$ **fails** under normal ordering by the canonical equal-time jump:
    \begin{align}
-       \left(G^{-|+}_{o_2 o_1}(t, t) + G^{+|-}_{o_2 o_1}(t, t)\right) - \left(G^{--}_{o_2 o_1}(t, t^+) + G^{++}_{o_2 o_1}(t, t^-)\right) = G^>_{o_2 o_1}(t, t) - G^<_{o_2 o_1}(t, t) = -i\,\delta_{o_2 o_1} \, .
+       \left(G^{-|+}(t, t) + G^{+|-}(t, t)\right) - \left(G^{--}(t, t^+) + G^{++}(t, t^-)\right) = G^>(t, t) - G^<(t, t) = -i \, .
    \end{align}
    Applying the Keldysh rotation $D G_{\mathrm{n.o.}}(t, t) D^{-1}$ to the normal-ordered equal-time matrix $\bigl(\begin{smallmatrix} G^< & G^< \\ G^> & G^< \end{smallmatrix}\bigr)$ gives a *nonzero* $[1, 1]$ entry:
    \begin{align}
-       \left(G_{\mathrm{n.o.}, o_2 o_1}^{k_2 k_1}(t, t)\right)
-       &= D \begin{pmatrix} G^<_{o_2 o_1}(t, t) & G^<_{o_2 o_1}(t, t) \\ G^>_{o_2 o_1}(t, t) & G^<_{o_2 o_1}(t, t) \end{pmatrix} D^{-1}
+       \left(G_{\mathrm{n.o.}}^{k_2 k_1}(t, t)\right)
+       = D \begin{pmatrix} G^< & G^< \\ G^> & G^< \end{pmatrix} D^{-1}
        = \begin{pmatrix}
-           \frac{1}{2}\big(G^<_{o_2 o_1}(t, t) - G^>_{o_2 o_1}(t, t)\big) & \frac{1}{2}\big(G^<_{o_2 o_1}(t, t) - G^>_{o_2 o_1}(t, t)\big) \\
-           \frac{1}{2}\big(G^>_{o_2 o_1}(t, t) - G^<_{o_2 o_1}(t, t)\big) & \frac{1}{2}\big(G^>_{o_2 o_1}(t, t) + 3 G^<_{o_2 o_1}(t, t)\big)
-       \end{pmatrix} \\
-       &= \begin{pmatrix}
-           +\frac{i}{2}\delta_{o_2 o_1} & +\frac{i}{2}\delta_{o_2 o_1} \\
-           -\frac{i}{2}\delta_{o_2 o_1} & G^K_{o_2 o_1}(t, t) + \frac{i}{2}\delta_{o_2 o_1}
+           \frac{1}{2}(G^< - G^>) & \frac{1}{2}(G^< - G^>) \\
+           \frac{1}{2}(G^> - G^<) & \frac{1}{2}(G^> + 3 G^<)
+       \end{pmatrix}
+       = \begin{pmatrix}
+           +\frac{i}{2} & +\frac{i}{2} \\
+           -\frac{i}{2} & G^K(t, t) + \frac{i}{2}
        \end{pmatrix} \, .
    \end{align}
-   Notice in particular that $G_{\mathrm{n.o.}, o_2 o_1}^{11}(t, t) + G_{\mathrm{n.o.}, o_2 o_1}^{22}(t, t) = G^K_{o_2 o_1}(t, t) + i\,\delta_{o_2 o_1} = 2 G^<_{o_2 o_1}(t, t)$, whereas $G_{\mathrm{n.o.}, o_2 o_1}^{12}(t, t) + G_{\mathrm{n.o.}, o_2 o_1}^{21}(t, t) = 0$.
+   Notice in particular that $G_{\mathrm{n.o.}}^{11}(t, t) + G_{\mathrm{n.o.}}^{22}(t, t) = G^K(t, t) + i = 2 G^<(t, t)$, whereas $G_{\mathrm{n.o.}}^{12}(t, t) + G_{\mathrm{n.o.}}^{21}(t, t) = 0$.
 
 2. **Symmetric midpoint (unregularized Fourier inversion).** Inverting the frequency-space Green's functions at $t_2 - t_1 = 0$ without an $e^{\pm i\nu 0^+}$ convergence factor (understood as the symmetric frequency limit $\lim_{\nu_{\max}\to\infty}\int_{-\nu_{\max}}^{\nu_{\max}} \frac{d\nu}{2\pi}$ for the $1/\nu$ tails of $G^R$ and $G^A$) evaluates step functions at their midpoint $\theta(0) = \frac{1}{2}$. In that symmetric prescription $G^{11}(t, t) = 0$ is restored, while
    \begin{align}
-       \int \frac{d\nu}{2\pi}\, G^R_{o_2 o_1}(\nu) &= -\frac{i}{2}\delta_{o_2 o_1} \, , &
-       \int \frac{d\nu}{2\pi}\, G^A_{o_2 o_1}(\nu) &= +\frac{i}{2}\delta_{o_2 o_1} \, , \\
-       \int \frac{d\nu}{2\pi}\, \left(G^R_{o_2 o_1}(\nu) + G^A_{o_2 o_1}(\nu)\right) &= 0 \, , &
-       \int \frac{d\nu}{2\pi}\, \left(G^R_{o_2 o_1}(\nu) - G^A_{o_2 o_1}(\nu)\right) &= -i\,\delta_{o_2 o_1} \, .
+       \int \frac{d\nu}{2\pi}\, G^R(\nu) &= -\frac{i}{2} \, , &
+       \int \frac{d\nu}{2\pi}\, G^A(\nu) &= +\frac{i}{2} \, , \\
+       \int \frac{d\nu}{2\pi}\, \left(G^R(\nu) + G^A(\nu)\right) &= 0 \, , &
+       \int \frac{d\nu}{2\pi}\, \left(G^R(\nu) - G^A(\nu)\right) &= -i \, .
    \end{align}
    For the Keldysh component, which is continuous at $t_2 = t_1$, the midpoint and normal-ordered values coincide:
    \begin{align}
-       G^K_{o_2 o_1}(t, t) = \int \frac{d\nu}{2\pi}\, G^K_{o_2 o_1}(\nu) = G^>_{o_2 o_1}(t, t) + G^<_{o_2 o_1}(t, t) = -i\left(\delta_{o_2 o_1} + 2\zeta\, n_{o_2 o_1}\right) \, .
+       G^K(t, t) = \int \frac{d\nu}{2\pi}\, G^K(\nu) = G^>(t, t) + G^<(t, t) = -i\left(1 + 2\zeta\, n\right) \, .
    \end{align}
-   For fermions ($\zeta = -1$), $G^K_{o_2 o_1}(t, t) = i(2 n_{o_2 o_1} - \delta_{o_2 o_1})$, which vanishes at half filling ($n = \frac{1}{2}$) and measures only the deviation from half filling.
+   For fermions ($\zeta = -1$), $G^K(t, t) = i(2 n - 1)$, which vanishes at half filling ($n = \frac{1}{2}$) and measures only the deviation from half filling.
 
 Expressing $G^< = \frac{1}{2}\big[G^K - (G^R - G^A)\big]$ in frequency space turns these two identities into the exact **Keldysh occupation identity** for fermions ($\zeta = -1$), valid in *any* steady state (in or out of thermal equilibrium, with or without particle-hole symmetry):
 \begin{align}
-    \boxed{\ n_{o_2 o_1} = \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^<_{o_2 o_1}(\nu)\right) = \frac{1}{2}\,\delta_{o_2 o_1} + \frac{1}{2} \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^K_{o_2 o_1}(\nu)\right) \ } \, .
+    \boxed{\ n = \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^<(\nu)\right) = \frac{1}{2} + \frac{1}{2} \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^K(\nu)\right) \ } \, .
 \end{align}
 
 :::{dropdown} Explicit calculation
-From $G^K = G^> + G^<$ and $G^R - G^A = G^> - G^<$, we have $G^<(\nu) = \frac{1}{2}\big[G^K(\nu) - (G^R(\nu) - G^A(\nu))\big]$. Integrating over all real frequencies and using the spectral sum rule $\int_{-\infty}^{\infty} \frac{d\nu}{2\pi}\, i\big(G^R_{o_2 o_1}(\nu) - G^A_{o_2 o_1}(\nu)\big) = \langle \{c_{o_2}, \overline{c}_{o_1}\} \rangle = \delta_{o_2 o_1}$ yields
+From $G^K = G^> + G^<$ and $G^R - G^A = G^> - G^<$, we have $G^<(\nu) = \frac{1}{2}\big[G^K(\nu) - (G^R(\nu) - G^A(\nu))\big]$. Integrating over all real frequencies and using the spectral sum rule $\int_{-\infty}^{\infty} \frac{d\nu}{2\pi}\, i\big(G^R(\nu) - G^A(\nu)\big) = \langle \{c, \overline{c}\} \rangle = 1$ yields
 \begin{align}
-    n_{o_2 o_1}
-    &= \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^<_{o_2 o_1}(\nu)\right) \\
-    &= \frac{1}{2} \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^K_{o_2 o_1}(\nu)\right)
-     + \frac{1}{2} \underbrace{\int_{-\infty}^{\infty} \frac{d\nu}{2\pi}\, i\left(G^R_{o_2 o_1}(\nu) - G^A_{o_2 o_1}(\nu)\right)}_{=\, \delta_{o_2 o_1}} \\
-    &= \frac{1}{2}\,\delta_{o_2 o_1} + \frac{1}{2} \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^K_{o_2 o_1}(\nu)\right) \, . \ \checkmark
+    n
+    &= \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^<(\nu)\right) \\
+    &= \frac{1}{2} \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^K(\nu)\right)
+     + \frac{1}{2} \underbrace{\int_{-\infty}^{\infty} \frac{d\nu}{2\pi}\, i\left(G^R(\nu) - G^A(\nu)\right)}_{=\, 1} \\
+    &= \frac{1}{2} + \frac{1}{2} \int_{-\infty}^{\infty} \frac{d\nu}{2\pi} \left(-i\, G^K(\nu)\right) \, . \ \checkmark
 \end{align}
-For general statistics $\zeta = \pm 1$, with the Keldysh loop measure $\int_\nu = \zeta i \int \frac{d\nu}{2\pi}$, the same algebra yields $n_{o_2 o_1} = \int_\nu G^<_{o_2 o_1}(\nu) = -\frac{\zeta}{2}\,\delta_{o_2 o_1} + \frac{1}{2}\int_\nu G^K_{o_2 o_1}(\nu)$. For a $d$-dimensional lattice model with momentum-resolved propagator $G(\nu, \mathbf{k})$, an additional Brillouin-zone average $\int_{\mathrm{BZ}} \frac{d^d k}{(2\pi)^d}$ acts on both sides and leaves the $-\frac{\zeta}{2}\,\delta_{o_2 o_1}$ (i.e. $\frac{1}{2}\,\delta_{o_2 o_1}$ for fermions) term unchanged.
+For general statistics $\zeta = \pm 1$, with the Keldysh loop measure $\int_\nu = \zeta i \int \frac{d\nu}{2\pi}$, the same algebra yields $n = \int_\nu G^<(\nu) = -\frac{\zeta}{2} + \frac{1}{2}\int_\nu G^K(\nu)$. For a $d$-dimensional lattice model with momentum-resolved propagator $G(\nu, \mathbf{k})$, an additional Brillouin-zone average $\int_{\mathrm{BZ}} \frac{d^d k}{(2\pi)^d}$ acts on both sides and leaves the $-\frac{\zeta}{2}$ (i.e. $\frac{1}{2}$ for fermions) term unchanged. For a multi-orbital system, $1$ is replaced by the orbital identity matrix $\delta_{o_2 o_1}$ and $n$ by the single-particle density matrix $n_{o_2 o_1} = \langle \overline{c}_{o_1}(t)\, c_{o_2}(t) \rangle$, so the $\frac{1}{2}$ jump is absent for off-diagonal elements $o_1 \neq o_2$ (where $\{c_{o_2}, \overline{c}_{o_1}\} = 0$).
 :::
 
-:::{important} Why the $\frac{1}{2}\delta_{o_2 o_1}$ form is exact and improves high-frequency convergence
-The constant $\frac{1}{2}\delta_{o_2 o_1}$ is *not* a particle-hole-symmetry assumption: it is the exact equal-time normal-ordering jump contributed by $-\frac{1}{2}(G^R - G^A)$, fixed identically by $\{c_{o_2}, \overline{c}_{o_1}\} = \delta_{o_2 o_1}$. Passing from $-i G^<$ to $\frac{1}{2}\delta + \frac{1}{2}(-i G^K)$ also removes the slow $\mathcal{O}(1/\nu^2)$ spectral tail from the negative-frequency half-axis: in the presence of a constant broadening $\eta > 0$ (such as wide-band hybridization or a regularizer), $G^R(\nu) - G^A(\nu) \sim -2i\eta/\nu^2$ is even at large $|\nu|$ while the Keldysh distribution function $h(\nu) \to \pm 1$ as $\nu \to \pm\infty$ (e.g. $h(\nu) = \tanh(\nu / 2T)$ in thermal equilibrium) is odd, so the leading $\mathcal{O}(1/\nu^2)$ parts of $G^K(\nu) \sim h(\nu)\big(G^R(\nu) - G^A(\nu)\big)$ cancel between $\nu \to +\infty$ and $\nu \to -\infty$ on a symmetric frequency window $[-\nu_{\max}, \nu_{\max}]$, improving the finite-window truncation error from $\mathcal{O}(1/\nu_{\max})$ (for $-i G^<$) to $\mathcal{O}(1/\nu_{\max}^2)$ (for $\frac{1}{2} + \frac{1}{2}\int(-i G^K)$). For off-diagonal elements $o_1 \neq o_2$, $\{c_{o_2}, \overline{c}_{o_1}\} = 0$, so the $\frac{1}{2}$ term vanishes.
+:::{important} Why the $\frac{1}{2}$ form is exact and improves high-frequency convergence
+The constant $\frac{1}{2}$ is *not* a particle-hole-symmetry assumption: it is the exact equal-time normal-ordering jump contributed by $-\frac{1}{2}(G^R - G^A)$, fixed identically by $\{c, \overline{c}\} = 1$. Passing from $-i G^<$ to $\frac{1}{2} + \frac{1}{2}(-i G^K)$ also removes the slow $\mathcal{O}(1/\nu^2)$ spectral tail from the negative-frequency half-axis: in the presence of a constant broadening $\eta > 0$ (such as wide-band hybridization or a regularizer), $G^R(\nu) - G^A(\nu) \sim -2i\eta/\nu^2$ is even at large $|\nu|$ while the Keldysh distribution function $h(\nu) \to \pm 1$ as $\nu \to \pm\infty$ (e.g. $h(\nu) = \tanh(\nu / 2T)$ in thermal equilibrium) is odd, so the leading $\mathcal{O}(1/\nu^2)$ parts of $G^K(\nu) \sim h(\nu)\big(G^R(\nu) - G^A(\nu)\big)$ cancel between $\nu \to +\infty$ and $\nu \to -\infty$ on a symmetric frequency window $[-\nu_{\max}, \nu_{\max}]$, improving the finite-window truncation error from $\mathcal{O}(1/\nu_{\max})$ (for $-i G^<$) to $\mathcal{O}(1/\nu_{\max}^2)$ (for $\frac{1}{2} + \frac{1}{2}\int(-i G^K)$).
 :::
 
 ### Bubble
@@ -284,11 +284,11 @@ as verified directly by block multiplication (holding for non-commuting orbital 
 (keldysh-hartree)=
 #### The Hartree self-energy in Keldysh space
 
-For a local, instantaneous, SU(2)-symmetric Hubbard interaction $H_I = U \sum_o n_{o\uparrow} n_{o\downarrow}$ (fermions, $\zeta = -1$, $F_{0,d} = -U$), the first-order (Hartree) term of the [Schwinger-Dyson equation](parquet_theory.md#schwinger-dyson-equation), $\Sigma_{\mathrm{H}} = \zeta F_0 \cdot G$ (whose spin sum $[F_0 \cdot G] \to F_{0,d}$ projects onto the density component, see the [spin projection of the loop products](gw_approximation.md#spin-projection-of-the-loop-products)), closes an instantaneous bare vertex onto an equal-time propagator. On the Keldysh contour, normal ordering of $H_I$ selects $G^{--}_{oo}(t, t^+) = G^{++}_{oo}(t, t^-) = G^<_{oo}(t, t) = i\, n_o$ on each branch (see the [equal-time limit](#keldysh-equal-time) above), while the contour bare vertex $F_{0,d}^{c_1 c_4 c_3 c_2} = (-c_1)\delta_{c_1 = c_2 = c_3 = c_4} F_{0,d}$ is diagonal in branch space with opposite signs on the forward ($-$) and backward ($+$) branches. With the Keldysh loop factor $\zeta i = -i$ (so that $\zeta i\, G^<_{oo}(t, t) = n_o$), the contour-basis Hartree self-energy is purely branch-diagonal and static:
+For a local, instantaneous, SU(2)-symmetric Hubbard interaction $H_I = U \sum_j n_{j\uparrow} n_{j\downarrow}$ (fermions, $\zeta = -1$, $F_{0,d} = -U$), the first-order (Hartree) term of the [Schwinger-Dyson equation](parquet_theory.md#schwinger-dyson-equation), $\Sigma_{\mathrm{H}} = \zeta F_0 \cdot G$ (whose spin sum $[F_0 \cdot G] \to F_{0,d}$ projects onto the density component, see the [spin projection of the loop products](gw_approximation.md#spin-projection-of-the-loop-products)), closes an instantaneous bare vertex onto an equal-time propagator. On the Keldysh contour, normal ordering of $H_I$ selects $G^{--}(t, t^+) = G^{++}(t, t^-) = G^<(t, t) = i\, n$ on each branch (see the [equal-time limit](#keldysh-equal-time) above), while the contour bare vertex $F_{0,d}^{c_1 c_4 c_3 c_2} = (-c_1)\delta_{c_1 = c_2 = c_3 = c_4} F_{0,d}$ is diagonal in branch space with opposite signs on the forward ($-$) and backward ($+$) branches. With the Keldysh loop factor $\zeta i = -i$ (so that $\zeta i\, G^<(t, t) = n$), the contour-basis Hartree self-energy is purely branch-diagonal and static:
 \begin{align}
-    [\Sigma_{\mathrm{H}}^{c_1 c_2}]_{o_1 o_2} = (-c_1)\,\delta_{c_1 c_2}\, \delta_{o_1 o_2}\, U n_{o_1}
+    \Sigma_{\mathrm{H}}^{c_1 c_2} = (-c_1)\,\delta_{c_1 c_2}\, U n
     \quad \Longleftrightarrow \quad
-    \left(\Sigma_{\mathrm{H}}^{c_1 c_2}\right)_{o_1 o_2} = \delta_{o_1 o_2}\, U n_{o_1}
+    \left(\Sigma_{\mathrm{H}}^{c_1 c_2}\right) = U n
     \begin{pmatrix}
         1 & 0 \\
         0 & -1
@@ -296,20 +296,20 @@ For a local, instantaneous, SU(2)-symmetric Hubbard interaction $H_I = U \sum_o 
 \end{align}
 Applying the Keldysh rotation $\Sigma_{\mathrm{H}}^{k_1 k_2} = D^{k_1 c_1} \Sigma_{\mathrm{H}}^{c_1 c_2} (D^{-1})^{c_2 k_2}$ (using $D \operatorname{diag}(1, -1) D^{-1} = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$, as for $F_0^{\kappa_1 \kappa_2}$ [below](#bare-three-point-keldysh-vertex)) gives
 \begin{align}
-    \boxed{\ \left(\Sigma_{\mathrm{H}}^{k_1 k_2}\right)_{o_1 o_2}
-    = \delta_{o_1 o_2}\, U n_{o_1}
+    \boxed{\ \left(\Sigma_{\mathrm{H}}^{k_1 k_2}\right)
+    = U n
     \begin{pmatrix}
         0 & 1 \\
         1 & 0
     \end{pmatrix}
     \quad \Longleftrightarrow \quad
-    \Sigma_{\mathrm{H}}^R = \Sigma_{\mathrm{H}}^A = \operatorname{diag}(U n_o)\, , \qquad
+    \Sigma_{\mathrm{H}}^R = \Sigma_{\mathrm{H}}^A = U n \, , \qquad
     \Sigma_{\mathrm{H}}^K = \Sigma_{\mathrm{H}}^{22} = 0 \ } \, .
 \end{align}
-The Hartree self-energy is real, Hermitian, independent of frequency and momentum, and has a **vanishing Keldysh component** both in and out of thermal equilibrium.
+The Hartree self-energy is real (Hermitian in the multi-orbital case, where $\Sigma_{\mathrm{H}}^R = \Sigma_{\mathrm{H}}^A = \operatorname{diag}(U n_o)$ for an intra-orbital Hubbard interaction), independent of frequency and momentum, and has a **vanishing Keldysh component** both in and out of thermal equilibrium.
 
 :::{warning} The equal-time Schwinger-Dyson trap in rotated Keldysh space
-Evaluating the Hartree term $\Sigma_{\mathrm{H}}^{k_1 k_2} = \zeta \sum_{k_3, k_4} F_{0,d}^{k_1 k_4 k_3 k_2} \int_\nu G^{k_4 k_3}(\nu)$ (suppressing the diagonal orbital index $o$) *naively* in the Keldysh-rotated frequency basis (setting $G^{11}(\nu) = 0$ and integrating without the equal-time normal-ordering prescription) yields the **wrong** Hartree shift $U(n - \frac{1}{2})$ instead of $U n$!
+Evaluating the Hartree term $\Sigma_{\mathrm{H}}^{k_1 k_2} = \zeta \sum_{k_3, k_4} F_{0,d}^{k_1 k_4 k_3 k_2} \int_\nu G^{k_4 k_3}(\nu)$ *naively* in the Keldysh-rotated frequency basis (setting $G^{11}(\nu) = 0$ and integrating without the equal-time normal-ordering prescription) yields the **wrong** Hartree shift $U(n - \frac{1}{2})$ instead of $U n$!
 
 Explicitly, with $\zeta F_{0,d}^{k_1 k_4 k_3 k_2} = +\frac{U}{2}$ for odd $k_1 + k_2 + k_3 + k_4$ (and $0$ otherwise) and $\int_\nu = \zeta i \int \frac{d\nu}{2\pi} = \int \frac{d\nu}{2\pi i}$:
 - For $\Sigma_{\mathrm{H}}^{12} = \Sigma_{\mathrm{H}}^R$ and $\Sigma_{\mathrm{H}}^{21} = \Sigma_{\mathrm{H}}^A$ ($k_1 + k_2$ odd, selecting even $k_3 + k_4$):

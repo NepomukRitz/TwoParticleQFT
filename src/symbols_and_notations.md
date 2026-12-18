@@ -9,7 +9,7 @@ The tables on this page provide an overview of the main symbols and notations us
 | Bare propagator | $G_0$ | $G^{0}$ |
 | Hartree-shifted bare propagator | $G_{0,\mathrm{H}}$ | $\widetilde{G}_0$, $G_0^{\mathrm{HF}}$ |
 | Dressed propagator | $G$ | $g$ (local) |
-| Single-particle density matrix (occupation per spin) | $n_{o_2 o_1}$ ($n_o$, $n$) | $\rho_{o_2 o_1}$, $\langle c^\dagger_{o_1} c_{o_2} \rangle$ |
+| Occupation per spin (density) | $n$ | $\langle \overline{c} c \rangle$, $n_{o_2 o_1}$ (multi-orbital) |
 | Bubble (i.e. propgator pair) | $\chi_0$ | $\chi^{0}$, $\Pi$, $(GG)$ |
 | Self-energy | $\Sigma$ | - |
 | Hartree (static) self-energy | $\Sigma_{\mathrm{H}}$ | $\Sigma^{\mathrm{H}}$, $\Sigma_\infty$, $\Sigma^{\mathrm{static}}$ |
