@@ -427,7 +427,7 @@ Explicitly, its components read
     G_{0,\mathrm{H}}^A &= \left(G_{0,\mathrm{H}}^R\right)^\dagger \, , &
     G_{0,\mathrm{H}}^K &= G_{0,\mathrm{H}}^R \bullet \Delta_{\mathrm{eff}}^K \bullet G_{0,\mathrm{H}}^A \, ,
 \end{align}
-where $\Delta_{\mathrm{eff}}^K \equiv (G_0^R)^{-1} \bullet G_0^K \bullet (G_0^A)^{-1} = -[G_0^{-1}]^{11}$ is the Keldysh component of the bare inverse propagator (for instance, the bath hybridization $\Delta^K$ in an impurity model, not to be confused with the $U$-reducible SBE vertex $\Delta^r$ on the [SBE page](single_boson_exchange.md#sbe-decomposition), or the equilibrium broadening $-2i\eta \tanh(\nu / 2T)$ for an isolated lattice with regulator $\eta > 0$).
+where $\Delta_{\mathrm{eff}}^K \equiv (G_0^R)^{-1} \bullet G_0^K \bullet (G_0^A)^{-1} = -[G_0^{-1}]^{11}$ is minus the $[1, 1]$ component of $G_0^{-1}$ (matching the sign of $\Sigma^K$ in $G^{-1} = G_0^{-1} - \Sigma$; for instance, the bath hybridization $\Delta^K$ in an impurity model, not to be confused with the $U$-reducible SBE vertex $\Delta^r$ on the [SBE page](single_boson_exchange.md#sbe-decomposition), or the equilibrium broadening $-2i\eta \tanh(\nu / 2T)$ for an isolated lattice with regulator $\eta > 0$).
 
 **Exact Dyson invariance:** Solving the Keldysh Dyson equation with $(G_{0,\mathrm{H}}, \Sigma_{\mathrm{dyn}})$ yields the **exact same** $(G^R, G^A, G^K)$ as solving with $(G_0, \Sigma_{\mathrm{H}} + \Sigma_{\mathrm{dyn}})$, for arbitrary multi-orbital matrix propagators and arbitrary non-equilibrium steady states:
 \begin{align}

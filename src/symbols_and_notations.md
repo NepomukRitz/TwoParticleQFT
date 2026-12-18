@@ -70,4 +70,5 @@ The tables on this page provide an overview of the main symbols and notations us
 | bosonic (projected) Keldysh indices | $\kappa_i \in \{1, 2\}$ | $a_i, b_i \in \{q, \mathrm{cl}\}$ |
 | bare three-point Keldysh vertex | $\gamma_0^\kappa$ | $\gamma^{q/\mathrm{cl}}$, $\tau^{1,0}/\sqrt{2}$ |
 | normal-ordered equal-time propagator | $G_{\mathrm{n.o.}}(t, t)$ | $G(t, t^+)$ |
-| Keldysh component of the bare inverse propagator | $\Delta_{\mathrm{eff}}^K$ | $\Delta^K$ (bath hybridization), $-[G_0^{-1}]^{11}$ |
+| Keldysh distribution function (fermionic) | $h(\nu)$ | $F(\nu)$, $1 - 2 f(\nu)$ |
+| minus the $[1, 1]$ component of $G_0^{-1}$ | $\Delta_{\mathrm{eff}}^K$ | $\Delta^K$ (bath hybridization), $-[G_0^{-1}]^{11}$ |
